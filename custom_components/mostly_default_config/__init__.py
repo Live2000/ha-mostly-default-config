@@ -8,13 +8,29 @@
 
 import logging
 
+import voluptuous as vol
+
 from homeassistant import core
+from homeassistant.helpers import config_validation as cv
 from homeassistant.loader import async_get_integration
 from homeassistant.setup import async_setup_component
 
 from .const import DEFAULT_CONFIG, DOMAIN, EXCLUDE
 
 _LOGGER = logging.getLogger(__name__)
+
+CONFIG_SCHEMA = vol.Schema(
+    {
+        DOMAIN: vol.Schema(
+            {
+                vol.Optional(EXCLUDE, default=[]): vol.All(
+                    cv.ensure_list, [cv.string]
+                ),
+            }
+        )
+    },
+    extra=vol.ALLOW_EXTRA,
+)
 
 
 async def async_setup(hass: core.HomeAssistant, config: dict) -> bool:
