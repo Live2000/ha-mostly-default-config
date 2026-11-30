@@ -1,0 +1,10 @@
+{
+  "domain": "mostly_default_config",
+  "name": "Mostly Default Config",
+  "version": "1.1.0",
+  "documentation": "https://github.com/abjugard/homeassistant-mostly_default_config",
+  "issue_tracker": "https://github.com/abjugard/homeassistant-mostly_default_config/issues",
+  "codeowners": ["@abjugard"],
+  "iot_class": "local_push",
+  "dependencies": []
+}
